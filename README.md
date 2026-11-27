@@ -1,158 +1,81 @@
-# C++ Compiler Setup on Windows using VS Code
+# C++ Compiler Setup on Windows Using VS Code
 
-> **Purpose:** This guide helps beginners set up a C++ development environment on Windows using **Visual Studio Code + MSYS2 + GCC/G++** and open the provided C++ boilerplate project.
-
----
-
-## 📌 What We Are Setting Up
-
-By the end of this setup, your computer will have:
-
-- Visual Studio Code
-- Microsoft C/C++ Extension
-- MSYS2
-- GCC / G++ C++ Compiler
-- Windows Environment Variable configuration
-- A ready-to-use C++ boilerplate project
-
-### Setup Flow
-
-```text
-Install VS Code
-      ↓
-Install C/C++ Extension
-      ↓
-Install MSYS2
-      ↓
-Install GCC / G++
-      ↓
-Add GCC to Windows PATH
-      ↓
-Verify C++ Compiler
-      ↓
-Download Boilerplate ZIP
-      ↓
-Extract / Unzip the ZIP
-      ↓
-Open Project Folder in VS Code
-      ↓
-Compile and Run
-```
+This guide explains how to install and configure a **C++ development environment on Windows using Visual Studio Code, MSYS2, and GCC/G++**.
 
 ---
 
-# Step 1 — Install Visual Studio Code
+## 📋 Requirements
 
-Visual Studio Code is the editor we will use to write and run our C++ programs.
+Before starting, you need:
 
-### Download VS Code
-
-Open the official website:
-
-https://code.visualstudio.com/
-
-Download the **Windows** version and install it.
-
-### After installation
-
-Open:
-
-**Visual Studio Code**
-
-You should see the VS Code editor.
+1. Windows OS
+2. Visual Studio Code
+3. Microsoft C/C++ Extension
+4. MSYS2
+5. GCC / G++ Compiler
+6. Windows Environment Variables
 
 ---
 
-# Step 2 — Install the C/C++ Extension
+# Step 1 – Install Visual Studio Code
 
-The C/C++ extension provides C++ language support inside VS Code.
+1. Download Visual Studio Code from the official website:
 
-### Open Extensions
+   https://code.visualstudio.com/
 
-Press:
-
-```text
-Ctrl + Shift + X
-```
-
-Search for:
-
-```text
-C/C++
-```
-
-Select:
-
-**C/C++ — Microsoft**
-
-Click:
-
-```text
-Install
-```
-
-### Check
-
-After installation, the extension should appear under your installed extensions.
+2. Install Visual Studio Code on your Windows computer.
+3. Open Visual Studio Code.
 
 ---
 
-# Step 3 — Install MSYS2
+# Step 2 – Install the C/C++ Extension
 
-MSYS2 provides the GCC/G++ compiler and the required development tools.
+1. Open Visual Studio Code.
+2. Press:
 
-### Download MSYS2
+   `Ctrl + Shift + X`
 
-Download the MSYS2 installer from the official MSYS2 project.
+3. This opens the **Extensions** panel.
+4. Search for:
 
-Example installer:
+   **C/C++**
 
-```text
-msys2-x86_64-20261120.exe
-```
-
-Complete the installation using the default location:
-
-```text
-C:\msys64
-```
-
-> **Important:** If you change the installation location, the compiler path used later will also be different.
+5. Select the extension developed by **Microsoft**.
+6. Click **Install**.
 
 ---
 
-# Step 4 — Open the MSYS2 UCRT64 Terminal
+# Step 3 – Install the MSYS2 C++ Compiler
 
-After installing MSYS2:
+MSYS2 provides the GCC/G++ compiler required to compile C++ programs on Windows.
 
-1. Open the Windows Start Menu.
-2. Search for:
+### 3.1 Download MSYS2
 
-```text
-MSYS2 UCRT64
-```
+Download the MSYS2 installer from:
 
-3. Open **MSYS2 UCRT64**.
+https://github.com/msys2/msys2-installer/releases/download/2026-11-20/msys2-x86_64-20261120.exe
 
-You should see a terminal window.
+> **Note:** MSYS2 releases may change over time. If this specific installer is unavailable, use the latest official MSYS2 release.
 
----
+### 3.2 Install MSYS2
 
-# Step 5 — Install the GCC / G++ Compiler
+1. Run the downloaded installer.
+2. Complete the installation using the default options unless you have a specific reason to change them.
+3. After installation, open:
 
-Inside the **MSYS2 UCRT64 terminal**, run:
+   **MSYS2 UCRT64**
+
+### 3.3 Install GCC / G++
+
+In the **MSYS2 UCRT64 Terminal**, run:
 
 ```bash
 pacman -S --needed mingw-w64-ucrt-x86_64-gcc
 ```
 
-Press:
+Press **Enter**.
 
-```text
-Enter
-```
-
-If MSYS2 asks:
+If you see:
 
 ```text
 Proceed with installation? [Y/n]
@@ -164,276 +87,117 @@ Type:
 Y
 ```
 
-Then press:
+Then press **Enter**.
 
-```text
-Enter
-```
-
-Wait for the installation to finish.
+Wait until the installation is completed.
 
 ---
 
-# Step 6 — Verify the C++ Compiler
+# Step 4 – Verify the C++ Compiler
 
-Inside the same MSYS2 UCRT64 terminal, run:
+Inside the **MSYS2 UCRT64 Terminal**, execute:
 
 ```bash
 g++ --version
 ```
 
-If you see GCC/G++ version information, the compiler has been installed successfully.
+If GCC/G++ version information appears, the compiler has been installed successfully.
 
 Example:
 
 ```text
-g++ (Rev..., Built by MSYS2 project) ...
+g++ (Rev...) 16.2.0
 ```
 
-Your C++ compiler is now installed.
+The exact version may be different depending on the installed MSYS2 package.
 
 ---
 
-# Step 7 — Add the C++ Compiler to Windows PATH
+# Step 5 – Configure Windows Environment Variables
 
-We need to tell Windows where the `g++` compiler is located.
+To allow Visual Studio Code and other Windows applications to access `g++`, add the MSYS2 UCRT64 compiler directory to the Windows `Path`.
 
-For a default MSYS2 installation, the path is:
+The compiler directory is:
 
 ```text
 C:\msys64\ucrt64\bin
 ```
 
----
-
-## Add the Path
-
-Press:
-
-```text
-Windows + S
-```
-
-Search:
-
-```text
-Environment Variables
-```
-
-Select:
-
-**Edit the system environment variables**
-
-The **System Properties** window will open.
-
-Click:
-
-```text
-Environment Variables
-```
+> If you installed MSYS2 in a different location, use the corresponding `ucrt64\bin` directory.
 
 ---
 
-## Edit User PATH
+## 5.1 Open Environment Variables
 
-Under:
+1. Press:
 
-**User variables for your username**
+   **Windows + S**
 
-find:
+2. Search for:
 
-```text
-Path
-```
+   **Environment Variables**
 
-Select it and click:
+3. Select:
 
-```text
-Edit
-```
+   **Edit the system environment variables**
 
-Click:
+4. In the **System Properties** window, click:
 
-```text
-New
-```
-
-Add:
-
-```text
-C:\msys64\ucrt64\bin
-```
-
-Then click:
-
-```text
-OK
-```
-
-Click **OK** again to close the Environment Variables window.
-
-Click **OK** again to close System Properties.
+   **Environment Variables**
 
 ---
 
-# Step 8 — Restart VS Code
+## 5.2 Add the Compiler to PATH
 
-Close VS Code completely.
+Under **User variables for your username**:
 
-Then open VS Code again.
+1. Find:
 
-> **Important:** Restarting VS Code is necessary because VS Code needs to reload the updated Windows PATH.
+   `Path`
+
+2. Select `Path`.
+3. Click **Edit**.
+4. Click **New**.
+5. Add:
+
+   ```text
+   C:\msys64\ucrt64\bin
+   ```
+
+6. Click **OK**.
+7. Click **OK** again.
+8. Click **OK** to close the remaining window.
 
 ---
 
-# Step 9 — Verify G++ Inside VS Code
+# Step 6 – Restart and Verify VS Code
 
-Open VS Code.
+After modifying the Windows environment variables, restart Visual Studio Code.
 
-Open the integrated terminal:
+1. Close VS Code completely.
+2. Reopen VS Code.
+3. Open your C++ project folder.
+4. Open the VS Code integrated terminal.
+
+Use:
 
 ```text
-Ctrl + `
+Ctrl + ~
 ```
 
-or use:
-
-```text
-Terminal → New Terminal
-```
-
-Run:
+Then execute:
 
 ```bash
 g++ --version
 ```
 
-If the GCC/G++ version appears, Windows and VS Code can now find the C++ compiler.
+If the GCC version appears, VS Code can access the compiler successfully.
 
 ---
 
-# Step 10 — Download the C++ Boilerplate Project
+# Step 7 – Create a C++ Program
 
-Now use the **provided C++ boilerplate ZIP file**.
-
-For example:
-
-```text
-cpp-boilerplate.zip
-```
-
-Download the ZIP file provided by your instructor/course/project.
-
----
-
-# Step 11 — Extract the Boilerplate ZIP
-
-Go to the location where you downloaded the ZIP file.
-
-For example:
-
-```text
-Downloads
-```
-
-Right-click:
-
-```text
-cpp-boilerplate.zip
-```
-
-Select:
-
-```text
-Extract All...
-```
-
-Choose where you want to keep the project.
-
-For example:
-
-```text
-Documents
-└── C++ Projects
-    └── cpp-boilerplate
-```
-
-Click:
-
-```text
-Extract
-```
-
----
-
-# Step 12 — Open the Boilerplate Project Folder in VS Code
-
-Open VS Code.
-
-Select:
-
-```text
-File → Open Folder
-```
-
-Navigate to the extracted boilerplate folder.
-
-Select the **project folder**.
-
-For example:
-
-```text
-cpp-boilerplate
-```
-
-Click:
-
-```text
-Select Folder
-```
-
----
-
-## ⚠️ Important
-
-Do **not** open the ZIP file directly.
-
-Do **not** randomly open a file from inside the ZIP.
-
-First:
-
-```text
-ZIP
- ↓
-Extract
- ↓
-Project Folder
- ↓
-Open Project Folder in VS Code
-```
-
-Your VS Code Explorer should now show the project files.
-
-Example:
-
-```text
-cpp-boilerplate
-│
-├── src
-│   └── main.cpp
-│
-├── README.md
-│
-└── ...
-```
-
-The exact folder structure may be different depending on the boilerplate provided.
-
----
-
-# Step 13 — Open the C++ Source File
-
-Inside the VS Code Explorer, locate the `.cpp` file.
+Create a C++ source file with the `.cpp` extension.
 
 For example:
 
@@ -441,131 +205,119 @@ For example:
 main.cpp
 ```
 
-Open it.
-
-You can now see the C++ boilerplate code.
-
----
-
-# Step 14 — Open the Project Terminal
-
-In VS Code, open:
-
-```text
-Terminal → New Terminal
-```
-
-Make sure the terminal is working inside your **project folder**.
-
-For example:
-
-```text
-PS C:\Users\Student\Documents\C++ Projects\cpp-boilerplate>
-```
-
-or:
-
-```text
-C:\Users\Student\Documents\C++ Projects\cpp-boilerplate>
-```
-
-The important part is that you are inside the project directory.
-
----
-
-# Step 15 — Compile the C++ Program
-
-If your source file is:
-
-```text
-main.cpp
-```
-
-run:
-
-```bash
-g++ main.cpp -o main.exe
-```
-
-This command means:
-
-```text
-g++       → C++ compiler
-main.cpp  → C++ source file
--o        → create an output file
-main.exe  → executable program
-```
-
-If there are no errors, compilation was successful.
-
----
-
-# Step 16 — Run the C++ Program
-
-Run:
-
-```bash
-.\main.exe
-```
-
-The program output should appear in the terminal.
-
-Example:
-
-```text
-Hello, World!
-```
-
-🎉 Your C++ environment is working.
-
----
-
-# ✅ Final Setup Check
-
-Before starting your C++ practice, verify these items:
-
-| Component | Status |
-|---|---|
-| Visual Studio Code | ✅ Installed |
-| C/C++ Extension | ✅ Installed |
-| MSYS2 | ✅ Installed |
-| GCC/G++ | ✅ Installed |
-| Windows PATH | ✅ Configured |
-| `g++ --version` | ✅ Working |
-| Boilerplate ZIP | ✅ Extracted |
-| Project Folder | ✅ Opened in VS Code |
-| `.cpp` file | ✅ Opened |
-| Compilation | ✅ Working |
-| Program Execution | ✅ Working |
-
----
-
-# 🧪 Quick Test
-
-Create or open:
-
-```text
-main.cpp
-```
-
-Use a simple test program:
+Add a simple program:
 
 ```cpp
 #include <iostream>
 
 int main() {
-    std::cout << "C++ Setup Successful!" << std::endl;
+    std::cout << "Hello, World!" << std::endl;
     return 0;
 }
 ```
 
-Compile:
+Save the file.
+
+---
+
+# Step 8 – Compile the C++ Program
+
+Open the VS Code integrated terminal.
+
+Make sure the terminal is inside the directory containing your `.cpp` file.
+
+Compile the program using:
+
+```bash
+g++ filename.cpp -o filename.exe
+```
+
+For example:
 
 ```bash
 g++ main.cpp -o main.exe
 ```
 
-Run:
+If there are no compilation errors, an executable file will be created.
+
+Example:
+
+```text
+main.cpp
+main.exe
+```
+
+---
+
+# Step 9 – Run the C++ Program
+
+Run the generated executable using:
+
+```bash
+.\filename.exe
+```
+
+For example:
+
+```bash
+.\main.exe
+```
+
+---
+
+# Step 10 – Verify the Output
+
+You should see the program output in the VS Code terminal.
+
+For the example program above:
+
+```text
+Hello, World!
+```
+
+If the program executes successfully, your C++ compiler setup is complete.
+
+---
+
+# 🔧 Complete Workflow
+
+The overall development workflow is:
+
+```text
+Write C++ Code
+      ↓
+Save .cpp File
+      ↓
+Open VS Code Terminal
+      ↓
+g++ filename.cpp -o filename.exe
+      ↓
+Compilation Successful
+      ↓
+.\filename.exe
+      ↓
+Program Output
+```
+
+---
+
+# 🧪 Quick Verification
+
+You can verify the complete setup using these commands:
+
+### Check GCC
+
+```bash
+g++ --version
+```
+
+### Compile
+
+```bash
+g++ main.cpp -o main.exe
+```
+
+### Run
 
 ```bash
 .\main.exe
@@ -574,16 +326,44 @@ Run:
 Expected output:
 
 ```text
-C++ Setup Successful!
+Hello, World!
 ```
-
-If you see this message, your basic C++ setup is ready.
 
 ---
 
-# 🔧 Common Setup Problems
+# 📁 Example Project Structure
 
-## `g++ is not recognized`
+A basic C++ project can look like this:
+
+```text
+cpp-project/
+│
+├── main.cpp
+└── main.exe
+```
+
+For larger projects, you can organize your files like:
+
+```text
+cpp-project/
+│
+├── src/
+│   └── main.cpp
+│
+├── include/
+│   └── example.h
+│
+├── build/
+│
+├── README.md
+└── .gitignore
+```
+
+---
+
+# ⚠️ Troubleshooting
+
+## `g++` is not recognized
 
 If you see an error similar to:
 
@@ -591,15 +371,19 @@ If you see an error similar to:
 'g++' is not recognized as an internal or external command
 ```
 
-Check that this path was added to Windows PATH:
+Check that this directory was added to the Windows `Path`:
 
 ```text
 C:\msys64\ucrt64\bin
 ```
 
-Then completely restart VS Code.
+Then:
 
-Try again:
+1. Close VS Code.
+2. Close the terminal.
+3. Reopen VS Code.
+4. Open a new terminal.
+5. Run:
 
 ```bash
 g++ --version
@@ -607,158 +391,77 @@ g++ --version
 
 ---
 
-## `main.cpp: No such file or directory`
+## Compiler works in MSYS2 but not in VS Code
 
-This usually means your terminal is not inside the project folder.
-
-Check your current directory and make sure the `.cpp` file is actually there.
-
-Then run:
-
-```bash
-g++ main.cpp -o main.exe
-```
-
----
-
-## `.\main.exe` does not work
-
-First compile the program:
-
-```bash
-g++ main.cpp -o main.exe
-```
-
-Then run:
-
-```bash
-.\main.exe
-```
-
----
-
-# 🤖 Using an AI Agent to Understand the Setup
-
-You can paste the following prompt into your AI coding assistant/agent if you are confused during setup.
+Make sure you added:
 
 ```text
-I am a beginner learning C++ on Windows.
-
-I am setting up C++ using:
-
-- Visual Studio Code
-- Microsoft C/C++ Extension
-- MSYS2
-- UCRT64
-- GCC/G++ compiler
-
-My setup process is:
-
-1. Install VS Code.
-2. Install the Microsoft C/C++ extension.
-3. Install MSYS2.
-4. Open MSYS2 UCRT64.
-5. Install GCC using:
-
-   pacman -S --needed mingw-w64-ucrt-x86_64-gcc
-
-6. Verify:
-
-   g++ --version
-
-7. Add:
-
-   C:\msys64\ucrt64\bin
-
-   to the Windows PATH.
-
-8. Restart VS Code.
-9. Verify g++ using:
-
-   g++ --version
-
-10. Extract the provided C++ boilerplate ZIP.
-11. Open the extracted project folder in VS Code.
-12. Open the C++ source file.
-13. Open the VS Code terminal.
-14. Compile the program.
-15. Run the generated .exe file.
-
-Explain each step to me like I am a school student.
-
-Do not skip steps.
-
-For every step, explain:
-- What I am doing
-- Why I am doing it
-- What I should see
-- What command I should type
-- What the expected result is
-- What I should do if an error occurs
-
-Do not change my setup unnecessarily.
-
-If there is an error, first explain what the error means, then give me the exact steps to fix it.
-
-Only focus on the C++ setup and boilerplate project setup.
+C:\msys64\ucrt64\bin
 ```
+
+to the Windows environment `Path`.
+
+Then completely restart VS Code.
 
 ---
 
-# 📁 Recommended Project Location
+## Compilation error
 
-You can keep your C++ projects in one folder.
+Check that:
+
+- The `.cpp` file is saved.
+- The terminal is opened in the correct project directory.
+- The filename is correct.
+- Your C++ syntax is correct.
 
 For example:
 
-```text
-Documents
-└── C++ Projects
-    │
-    ├── cpp-boilerplate
-    │
-    ├── practice
-    │
-    ├── arrays
-    │
-    ├── strings
-    │
-    └── dsa
+```bash
+g++ main.cpp -o main.exe
 ```
-
-This keeps your C++ projects organized.
 
 ---
 
-# 🚀 Setup Complete
+# 📝 Important Notes
 
-The setup process is now:
+- Keep MSYS2 installed after configuring the compiler.
+- Restart VS Code after modifying environment variables.
+- Always make sure the terminal is in the correct project directory.
+- Use the **MSYS2 UCRT64** environment when installing the UCRT64 GCC toolchain.
+- The VS Code terminal can remain open while you work.
+- A compiler setup does **not** automatically monitor or record keyboard activity.
+- Only use keyboard-monitoring software on devices and accounts that you own or have explicit authorization to test.
+
+---
+
+# 🛠️ Tools Used
+
+| Tool | Purpose |
+|---|---|
+| Visual Studio Code | Code editor |
+| Microsoft C/C++ Extension | C++ language support |
+| MSYS2 | Unix-like development environment and package manager |
+| GCC / G++ | C++ compiler |
+| Windows PATH | Allows `g++` to be accessed from terminals |
+
+---
+
+# ✅ Setup Completed
+
+Your Windows C++ development environment is now configured with:
 
 ```text
-Windows
-   │
-   ├── VS Code
-   │
-   ├── C/C++ Extension
-   │
-   └── MSYS2
-          │
-          └── UCRT64
-                │
-                └── GCC / G++
-                       │
-                       └── Windows PATH
-                              │
-                              └── VS Code Terminal
-                                     │
-                                     └── C++ Boilerplate
-                                            │
-                                            ├── Compile
-                                            │
-                                            └── Run
+Visual Studio Code
+        +
+Microsoft C/C++ Extension
+        +
+MSYS2
+        +
+GCC / G++
+        +
+Windows PATH
+        ↓
+   C++ Development
 ```
 
-Once this setup is completed successfully, the computer is ready for C++ development.
-
-**This README covers the setup process only.**
-It does not cover C++ programming lessons, DSA, competitive programming, or advanced compiler configuration.
+You can now write, compile, and run C++ programs directly from Visual Studio Code.
