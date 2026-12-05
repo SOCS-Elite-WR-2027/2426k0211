@@ -27,4 +27,4 @@ Reusable boilerplate workspace with an agent commit-progression skill, local key
    git add .
    ```
    Then ask the agent:
-   > Use `/commit-progression-changelog-builder` to commit my staged changes, update `CHANGELOG.md` with a 3-4 line progression summary and keylogger report, and push to GitHub.
+   > Create a Gemini Agent Skill named `commit-progression-changelog-builder` and save it as `.gemini/skills/commit-progression-changelog-builder/SKILL.md`. The skill must inspect the current Git repository, understand staged code changes, and generate a meaningful 2–3-line development progression summary. Automatically update `CHANGELOG.md` while preserving its existing format and history. Include a keylogger development and security report whenever relevant. Validate changes, preserve unstaged files, and generate a meaningful Conventional Commit message. Commit the staged changes and updated changelog, then push to the correct GitHub remote and branch. Never overwrite user changes, expose secrets, invent test results, or force-push. Make the skill reusable across compatible AI coding agents and ensure it can be discovered and activated in Gemini CLI.
