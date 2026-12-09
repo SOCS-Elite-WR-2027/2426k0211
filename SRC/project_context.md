@@ -8,6 +8,7 @@ clear Do’s and Don’ts, quizzes, and self-assessment.
 ## Current implementation
 
 - Flutter 3.50.1 / Dart 3.14.0; feature-oriented folders under `lib/features`.
+- Flutter web target enabled; debug server verified at `http://localhost:8080`.
 - Material 3 design using Flutter's current `material_ui` package.
 - Guest-first access and local-only profile/progress; no cloud account service.
 - Four topics and eight scenarios, a four-question quiz, reflection check-in,
@@ -20,6 +21,7 @@ clear Do’s and Don’ts, quizzes, and self-assessment.
 - Android SDK is not installed/configured (`flutter doctor -v`).
 - Android APK/AAB builds are therefore blocked until Android Studio/SDK setup.
 - iOS builds require macOS and Xcode; this project is being developed on Windows.
+- Local web run command: `flutter run -d web-server --web-hostname 127.0.0.1 --web-port 8080`.
 - Push notifications, online authentication, and cloud sync are not configured.
 
 ## Implementation tracker
