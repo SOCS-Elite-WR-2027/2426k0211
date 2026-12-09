@@ -1,0 +1,63 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - apk-build
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        working-directory: SRC
+        run: flutter pub get
+
+      - name: Build release APK
+        working-directory: SRC
+        run: flutter build apk --release
+
+      - name: Copy APK to apk/ folder
+        run: |
+          mkdir -p apk
+          cp SRC/build/app/outputs/flutter-apk/app-release.apk apk/app-release.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: apk/app-release.apk
+
+      - name: Commit APK to branch
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk/app-release.apk
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(apk): build release APK [skip ci]"
+            git push
+          fi
